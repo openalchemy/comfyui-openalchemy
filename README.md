@@ -1,7 +1,17 @@
-# OpenAlchemy for ComfyUI
+<p align="center">
+  <a href="https://openalchemy.io"><img src="docs/logo.png" alt="OpenAlchemy" width="96"></a>
+</p>
+
+<h1 align="center">OpenAlchemy for ComfyUI</h1>
 
 Run image and video models on the [OpenAlchemy](https://openalchemy.io) Grid from your ComfyUI workflows. The model runs on
 the Grid, so it needs no local GPU memory and no model download.
+
+<p align="center">
+  <a href="https://openalchemy.io"><img src="docs/demo.gif" alt="Midnight Radio, a clip made on OpenAlchemy" width="720"></a>
+  <br>
+  <sub><i>Midnight Radio</i>, made on OpenAlchemy. See more on <a href="https://openalchemy.io">openalchemy.io</a>.</sub>
+</p>
 
 ## Nodes
 
@@ -29,6 +39,9 @@ An OpenAlchemy account with Grid access is required. Click **OpenAlchemy** in th
 Every run uses credits from your account; the node shows the amount. See
 [pricing](https://openalchemy.io/pricing) and [your balance](https://grid.openalchemy.io/billing). The seed is fixed by
 default, so an unchanged node is not run, or charged, again. Setting it to randomize spends credits on every run.
+
+This plugin only sends jobs to the Grid; it does not connect your GPU to the Grid. To earn credits with your own GPU,
+[download OpenAlchemy Studio](https://openalchemy.io/download) and join the Grid from there.
 
 ## Your account and privacy
 
