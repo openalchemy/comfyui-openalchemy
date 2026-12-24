@@ -108,7 +108,8 @@
    ],
    "outputs": [],
    "properties": {
-    "Node name for S&R": "SaveVideo"
+    "Node name for S&R": "SaveVideo",
+    "openalchemy_example": "Kantoku 3 Max Image to Video.jpg"
    },
    "widgets_values": [
     "OpenAlchemy",
@@ -161,7 +162,7 @@
    "outputs": [],
    "properties": {},
    "widgets_values": [
-    "## Kantoku 3 Max image to video\nThe clip starts on the first frame. **last_frame** fixes the ending, **audio** draws the clip to a soundtrack, **generate_audio** makes new sound.\n\nClick **OpenAlchemy** in the top bar to sign in, then **Run**. The models run on the OpenAlchemy Grid: nothing to download, no local GPU.\n\nTo start from your own picture, delete the first node and connect a **Load Image** node in its place."
+    "## Kantoku 3 Max image to video\nThe clip starts on the first frame. **last_frame** fixes the ending, **audio** draws the clip to a soundtrack, **generate_audio** makes new sound.\n\nClick **Grid by OpenAlchemy** in the top bar to sign in, then **Run**. The models run on the OpenAlchemy Grid: nothing to download, no local GPU.\n\nTo start from your own picture, delete the first node and connect a **Load Image** node in its place."
    ],
    "title": "How to use",
    "color": "#432",

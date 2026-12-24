@@ -63,7 +63,8 @@
    ],
    "outputs": [],
    "properties": {
-    "Node name for S&R": "SaveImage"
+    "Node name for S&R": "SaveImage",
+    "openalchemy_example": "Kanaoka 2.3 Text to Image.jpg"
    },
    "widgets_values": [
     "OpenAlchemy"
@@ -87,7 +88,7 @@
    "outputs": [],
    "properties": {},
    "widgets_values": [
-    "## Kanaoka 2.3\nPhotos and illustration from a prompt; long, natural sentences work well.\n\nClick **OpenAlchemy** in the top bar to sign in, then **Run**. The models run on the OpenAlchemy Grid: nothing to download, no local GPU.\n\nEach side 256 to 2048."
+    "## Kanaoka 2.3\nPhotos and illustration from a prompt; long, natural sentences work well.\n\nClick **Grid by OpenAlchemy** in the top bar to sign in, then **Run**. The models run on the OpenAlchemy Grid: nothing to download, no local GPU.\n\nEach side 256 to 2048."
    ],
    "title": "How to use",
    "color": "#432",

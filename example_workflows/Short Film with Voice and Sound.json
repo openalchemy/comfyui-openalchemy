@@ -1,0 +1,1090 @@
+{
+ "last_node_id": 21,
+ "last_link_id": 24,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "OpenAlchemyImage",
+   "pos": [
+    420,
+    60
+   ],
+   "size": [
+    400,
+    440
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      2,
+      4,
+      7,
+      14,
+      17
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "OpenAlchemyImage"
+   },
+   "widgets_values": [
+    "kanaoka-2.3-anime",
+    "Mio, a young woman with short silver hair and amber eyes, navy bomber jacket over a white t-shirt, dark jeans, white sneakers, full body, standing, facing the viewer, plain light grey background",
+    768,
+    1152,
+    0,
+    "fixed",
+    "none",
+    0.8
+   ],
+   "title": "Character: Mio"
+  },
+  {
+   "id": 2,
+   "type": "OpenAlchemyImage",
+   "pos": [
+    420,
+    540
+   ],
+   "size": [
+    400,
+    440
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      3,
+      8
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "OpenAlchemyImage"
+   },
+   "widgets_values": [
+    "kanaoka-2.3-anime",
+    "a narrow back street in Tokyo on a rainy night, a tiny ramen shop with a glowing red paper lantern and a blue cloth curtain over its sliding door, puddles reflecting the light, no people, anime background art, wide shot",
+    1312,
+    736,
+    0,
+    "fixed",
+    "none",
+    0.8
+   ],
+   "title": "Place: street"
+  },
+  {
+   "id": 3,
+   "type": "OpenAlchemyImage",
+   "pos": [
+    420,
+    1020
+   ],
+   "size": [
+    400,
+    440
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      5,
+      9
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "OpenAlchemyImage"
+   },
+   "widgets_values": [
+    "kanaoka-2.3-anime",
+    "inside a tiny old ramen shop at night, the cook's view: a bare wooden counter top runs across the bottom of the picture in the foreground, beyond it the narrow customer side of the room with a wooden wall, a sliding door and a window with rain running down the glass, warm hanging lamps, light steam, no stools, no people, anime background art",
+    1312,
+    736,
+    0,
+    "fixed",
+    "none",
+    0.8
+   ],
+   "title": "Place: inside"
+  },
+  {
+   "id": 4,
+   "type": "OpenAlchemyVoice",
+   "pos": [
+    420,
+    1600
+   ],
+   "size": [
+    400,
+    300
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "voice",
+     "type": "AUDIO",
+     "links": [
+      1,
+      16,
+      19
+     ]
+    },
+    {
+     "name": "line",
+     "type": "STRING",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "OpenAlchemyVoice"
+   },
+   "widgets_values": [
+    "kagura-voice-design",
+    "A woman in her early twenties. Warm, soft, slightly husky voice, relaxed and a little tired, natural everyday speech, American accent.",
+    "It has been raining since this morning. I walked all the way from the station without stopping once.",
+    "en"
+   ],
+   "title": "Voice: Mio"
+  },
+  {
+   "id": 5,
+   "type": "PreviewAudio",
+   "pos": [
+    840,
+    1600
+   ],
+   "size": [
+    400,
+    110
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "audio",
+     "type": "AUDIO",
+     "link": 1
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "PreviewAudio"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 6,
+   "type": "OpenAlchemyImage",
+   "pos": [
+    1320,
+    60
+   ],
+   "size": [
+    400,
+    440
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image_1",
+     "type": "IMAGE",
+     "link": 2
+    },
+    {
+     "name": "image_2",
+     "type": "IMAGE",
+     "link": 3
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      10,
+      13
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "OpenAlchemyImage"
+   },
+   "widgets_values": [
+    "kanaoka-2.1",
+    "The woman of <Picture 1> hurries along the wet street of <Picture 2> towards the ramen shop, holding a clear plastic umbrella over her head with one hand. Wide shot from behind her, her whole body in frame. Keep the street, the lantern and the rain of <Picture 2>. Anime style.",
+    1312,
+    736,
+    0,
+    "fixed",
+    "none",
+    0.8
+   ],
+   "title": "Keyframe 1"
+  },
+  {
+   "id": 7,
+   "type": "OpenAlchemyImage",
+   "pos": [
+    1320,
+    540
+   ],
+   "size": [
+    400,
+    440
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image_1",
+     "type": "IMAGE",
+     "link": 4
+    },
+    {
+     "name": "image_2",
+     "type": "IMAGE",
+     "link": 5
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      6,
+      11,
+      15
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "OpenAlchemyImage"
+   },
+   "widgets_values": [
+    "kanaoka-2.1",
+    "The woman of <Picture 1> sits as a customer on the far side of the wooden counter of <Picture 2>, facing the viewer, both forearms resting on the counter top, looking at the viewer with a small tired smile, mouth closed. Medium close shot from the waist up; the counter hides everything below her waist. Keep the room, lamps and window of <Picture 2>. Anime style.",
+    1312,
+    736,
+    0,
+    "fixed",
+    "none",
+    0.8
+   ],
+   "title": "Keyframe 2"
+  },
+  {
+   "id": 8,
+   "type": "OpenAlchemyImage",
+   "pos": [
+    1320,
+    1020
+   ],
+   "size": [
+    400,
+    440
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image_1",
+     "type": "IMAGE",
+     "link": 6
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      12,
+      18
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "OpenAlchemyImage"
+   },
+   "widgets_values": [
+    "kanaoka-2.1",
+    "The same picture as <Picture 1>, but now a steaming bowl of ramen stands on the counter in front of her and she holds the bowl with both hands, looking down at it with a happy relaxed smile, mouth closed. Keep her face, hair, clothes, the room and the framing the same.",
+    1312,
+    736,
+    0,
+    "fixed",
+    "none",
+    0.8
+   ],
+   "title": "Keyframe 3"
+  },
+  {
+   "id": 9,
+   "type": "PreviewImage",
+   "pos": [
+    840,
+    60
+   ],
+   "size": [
+    400,
+    440
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 7
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "PreviewImage"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 10,
+   "type": "PreviewImage",
+   "pos": [
+    840,
+    540
+   ],
+   "size": [
+    400,
+    440
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 8
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "PreviewImage"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 11,
+   "type": "PreviewImage",
+   "pos": [
+    840,
+    1020
+   ],
+   "size": [
+    400,
+    440
+   ],
+   "flags": {},
+   "order": 10,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 9
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "PreviewImage"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 12,
+   "type": "PreviewImage",
+   "pos": [
+    1740,
+    60
+   ],
+   "size": [
+    400,
+    440
+   ],
+   "flags": {},
+   "order": 11,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 10
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "PreviewImage"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 13,
+   "type": "PreviewImage",
+   "pos": [
+    1740,
+    540
+   ],
+   "size": [
+    400,
+    440
+   ],
+   "flags": {},
+   "order": 12,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 11
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "PreviewImage"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 14,
+   "type": "PreviewImage",
+   "pos": [
+    1740,
+    1020
+   ],
+   "size": [
+    400,
+    440
+   ],
+   "flags": {},
+   "order": 13,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 12
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "PreviewImage"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 15,
+   "type": "OpenAlchemyImageToVideo",
+   "pos": [
+    2220,
+    60
+   ],
+   "size": [
+    420,
+    400
+   ],
+   "flags": {},
+   "order": 14,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "first_frame",
+     "type": "IMAGE",
+     "link": 13
+    }
+   ],
+   "outputs": [
+    {
+     "name": "VIDEO",
+     "type": "VIDEO",
+     "links": [
+      20
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "OpenAlchemyImageToVideo"
+   },
+   "widgets_values": [
+    "kantoku-3-max-i2v",
+    "Under her umbrella she turns left and walks through the puddles straight to the lit doorway of the ramen shop, and stops in front of its blue curtain. She does not walk down the street. The rain keeps falling, the lantern sways a little. The camera moves slowly towards the doorway.",
+    4,
+    "720P",
+    false,
+    0,
+    "fixed"
+   ],
+   "title": "Shot 1: silent, sound added in 5"
+  },
+  {
+   "id": 16,
+   "type": "OpenAlchemyReferenceToVideo",
+   "pos": [
+    2220,
+    520
+   ],
+   "size": [
+    420,
+    540
+   ],
+   "flags": {},
+   "order": 15,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image_1",
+     "type": "IMAGE",
+     "link": 14
+    },
+    {
+     "name": "first_frame",
+     "type": "IMAGE",
+     "link": 15
+    },
+    {
+     "name": "voice_1",
+     "type": "AUDIO",
+     "link": 16
+    }
+   ],
+   "outputs": [
+    {
+     "name": "VIDEO",
+     "type": "VIDEO",
+     "links": [
+      22
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "OpenAlchemyReferenceToVideo"
+   },
+   "widgets_values": [
+    "kantoku-3-max-ref",
+    "Mio, the woman of <Picture 1>, sits at the counter and looks up at the cook, who is out of frame. She says in English, in the voice of <Audio 1>, relaxed and friendly: \"One bowl, please. Extra noodles.\" Then she closes her mouth and waits, smiling. Sound: her voice, rain on the window, broth simmering. No music. The camera holds still.",
+    5,
+    "720P",
+    "16:9",
+    true,
+    0,
+    "fixed"
+   ],
+   "title": "Shot 2: she speaks"
+  },
+  {
+   "id": 17,
+   "type": "OpenAlchemyReferenceToVideo",
+   "pos": [
+    2220,
+    1120
+   ],
+   "size": [
+    420,
+    540
+   ],
+   "flags": {},
+   "order": 16,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image_1",
+     "type": "IMAGE",
+     "link": 17
+    },
+    {
+     "name": "first_frame",
+     "type": "IMAGE",
+     "link": 18
+    },
+    {
+     "name": "voice_1",
+     "type": "AUDIO",
+     "link": 19
+    }
+   ],
+   "outputs": [
+    {
+     "name": "VIDEO",
+     "type": "VIDEO",
+     "links": [
+      23
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "OpenAlchemyReferenceToVideo"
+   },
+   "widgets_values": [
+    "kantoku-3-max-ref",
+    "Mio, the woman of <Picture 1>, holds the warm bowl with both hands, breathes in the steam and closes her eyes for a moment. She says quietly in English, in the voice of <Audio 1>: \"Now I am home.\" Then she smiles. Sound: her voice, rain on the window, broth simmering. No music. Slow push in.",
+    5,
+    "720P",
+    "16:9",
+    true,
+    0,
+    "fixed"
+   ],
+   "title": "Shot 3: she speaks"
+  },
+  {
+   "id": 18,
+   "type": "OpenAlchemySoundEffects",
+   "pos": [
+    2720,
+    60
+   ],
+   "size": [
+    400,
+    320
+   ],
+   "flags": {},
+   "order": 17,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "link": 20
+    }
+   ],
+   "outputs": [
+    {
+     "name": "VIDEO",
+     "type": "VIDEO",
+     "links": [
+      21
+     ]
+    },
+    {
+     "name": "AUDIO",
+     "type": "AUDIO",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "OpenAlchemySoundEffects"
+   },
+   "widgets_values": [
+    "kagura-audio",
+    "steady rain on a street at night, quick footsteps splashing in puddles, rain drumming on a plastic umbrella",
+    "music, speech",
+    0,
+    "fixed"
+   ]
+  },
+  {
+   "id": 19,
+   "type": "ConcatenateVideo",
+   "pos": [
+    2720,
+    520
+   ],
+   "size": [
+    300,
+    120
+   ],
+   "flags": {},
+   "order": 18,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "videos.video0",
+     "type": "VIDEO",
+     "link": 21
+    },
+    {
+     "name": "videos.video1",
+     "type": "VIDEO",
+     "link": 22
+    },
+    {
+     "name": "videos.video2",
+     "type": "VIDEO",
+     "link": 23
+    }
+   ],
+   "outputs": [
+    {
+     "name": "VIDEO",
+     "type": "VIDEO",
+     "links": [
+      24
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ConcatenateVideo"
+   },
+   "widgets_values": [
+    "auto"
+   ]
+  },
+  {
+   "id": 20,
+   "type": "SaveVideo",
+   "pos": [
+    2720,
+    690
+   ],
+   "size": [
+    1000,
+    610
+   ],
+   "flags": {},
+   "order": 19,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "link": 24
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveVideo",
+    "openalchemy_example": "Short Film with Voice and Sound.jpg"
+   },
+   "widgets_values": [
+    "OpenAlchemy film",
+    "auto",
+    "auto"
+   ],
+   "title": "Finished film"
+  },
+  {
+   "id": 21,
+   "type": "MarkdownNote",
+   "pos": [
+    40,
+    60
+   ],
+   "size": [
+    320,
+    520
+   ],
+   "flags": {},
+   "order": 20,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {},
+   "widgets_values": [
+    "## Short film\nClick **Grid by OpenAlchemy** in the top bar to sign in, then **Run**. The models run on the OpenAlchemy Grid: nothing to download, no local GPU.\n\nOne **Run** goes from words to a finished film with sound:\n\n1. Draw the character and the places\n2. Design her voice\n3. Draw each shot's first frame from those pictures\n4. Film the shots. She speaks in the voice from 2; write her lines in the shot prompts\n5. Add sound to the silent shot\n6. Join the shots\n\nTo tell your own story, change the prompts from left to right. A run takes about 4 minutes and 650 credits. Running it again only charges for what you changed, until you run another workflow or restart ComfyUI."
+   ],
+   "title": "How to use",
+   "color": "#432",
+   "bgcolor": "#653"
+  }
+ ],
+ "links": [
+  [
+   1,
+   4,
+   0,
+   5,
+   0,
+   "AUDIO"
+  ],
+  [
+   2,
+   1,
+   0,
+   6,
+   0,
+   "IMAGE"
+  ],
+  [
+   3,
+   2,
+   0,
+   6,
+   1,
+   "IMAGE"
+  ],
+  [
+   4,
+   1,
+   0,
+   7,
+   0,
+   "IMAGE"
+  ],
+  [
+   5,
+   3,
+   0,
+   7,
+   1,
+   "IMAGE"
+  ],
+  [
+   6,
+   7,
+   0,
+   8,
+   0,
+   "IMAGE"
+  ],
+  [
+   7,
+   1,
+   0,
+   9,
+   0,
+   "IMAGE"
+  ],
+  [
+   8,
+   2,
+   0,
+   10,
+   0,
+   "IMAGE"
+  ],
+  [
+   9,
+   3,
+   0,
+   11,
+   0,
+   "IMAGE"
+  ],
+  [
+   10,
+   6,
+   0,
+   12,
+   0,
+   "IMAGE"
+  ],
+  [
+   11,
+   7,
+   0,
+   13,
+   0,
+   "IMAGE"
+  ],
+  [
+   12,
+   8,
+   0,
+   14,
+   0,
+   "IMAGE"
+  ],
+  [
+   13,
+   6,
+   0,
+   15,
+   0,
+   "IMAGE"
+  ],
+  [
+   14,
+   1,
+   0,
+   16,
+   0,
+   "IMAGE"
+  ],
+  [
+   15,
+   7,
+   0,
+   16,
+   1,
+   "IMAGE"
+  ],
+  [
+   16,
+   4,
+   0,
+   16,
+   2,
+   "AUDIO"
+  ],
+  [
+   17,
+   1,
+   0,
+   17,
+   0,
+   "IMAGE"
+  ],
+  [
+   18,
+   8,
+   0,
+   17,
+   1,
+   "IMAGE"
+  ],
+  [
+   19,
+   4,
+   0,
+   17,
+   2,
+   "AUDIO"
+  ],
+  [
+   20,
+   15,
+   0,
+   18,
+   0,
+   "VIDEO"
+  ],
+  [
+   21,
+   18,
+   0,
+   19,
+   0,
+   "VIDEO"
+  ],
+  [
+   22,
+   16,
+   0,
+   19,
+   1,
+   "VIDEO"
+  ],
+  [
+   23,
+   17,
+   0,
+   19,
+   2,
+   "VIDEO"
+  ],
+  [
+   24,
+   19,
+   0,
+   20,
+   0,
+   "VIDEO"
+  ]
+ ],
+ "groups": [
+  {
+   "id": 1,
+   "title": "1  Cast and places",
+   "bounding": [
+    400,
+    0,
+    860,
+    1500
+   ],
+   "color": "#3f789e",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "2  Voice",
+   "bounding": [
+    400,
+    1540,
+    860,
+    420
+   ],
+   "color": "#8A8",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 3,
+   "title": "3  Keyframes",
+   "bounding": [
+    1300,
+    0,
+    860,
+    1500
+   ],
+   "color": "#b58b2a",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 4,
+   "title": "4  Shots",
+   "bounding": [
+    2200,
+    0,
+    460,
+    1720
+   ],
+   "color": "#a1309b",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 5,
+   "title": "5  Sound effects",
+   "bounding": [
+    2700,
+    0,
+    440,
+    420
+   ],
+   "color": "#88A",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 6,
+   "title": "6  Final cut",
+   "bounding": [
+    2700,
+    460,
+    1040,
+    930
+   ],
+   "color": "#b06634",
+   "font_size": 24,
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {},
+ "version": 0.4
+}

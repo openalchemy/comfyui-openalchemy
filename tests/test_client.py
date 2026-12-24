@@ -41,7 +41,7 @@ class Fake:
             return web.json_response({"data": []}, status=200 if self.key_ok else 401)
         if step == "file":
             return web.Response(body=PNG)
-        if r.method == "POST" and step in ("generations", "edits", "videos"):
+        if r.method == "POST" and step in ("generations", "edits", "videos", "jobs"):
             self.body = await (r.post() if step == "edits" else r.json())
             if not self.quota:
                 return web.json_response({"detail": {"error": {"code": "gpu_quota_exceeded", "message": "no"}}}, status=403)
@@ -55,7 +55,8 @@ class Fake:
             return web.json_response({"id": "job1", "status": "queued"})
         url = str(self.server.make_url("/file"))
         return web.json_response({"id": "job1", "status": "succeeded", "output": {"url": url},
-                                  "result": {"data": [{"b64_json": base64.b64encode(PNG).decode()}]}})
+                                  "result": {"data": [{"b64_json": base64.b64encode(PNG).decode()}],
+                                             "voices": [{"audio_b64": base64.b64encode(PNG).decode()}]}})
 
 
 class Tests(unittest.IsolatedAsyncioTestCase):
@@ -102,21 +103,29 @@ class Tests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(len(self.fake.body.getall("image")), 2)
 
     async def test_video_downloads_without_the_key(self):
-        got = await client.make_video("k", {}, interrupted=lambda: False, on_update=ignore, sleep=no_sleep)
+        got = await client.make_media(client.VIDEOS, "k", {}, interrupted=lambda: False, on_update=ignore, sleep=no_sleep)
         self.assertEqual(got, PNG)
         self.assertIsNone(self.fake.calls[-1][2])
 
     async def test_interrupt_cancels_the_job(self):
         self.fake.finish = False
-        for make, args, call in ((client.make_image, ({}, []), ("DELETE", "job1")), (client.make_video, ({},), ("POST", "cancel"))):
+        for make, args, call in ((client.make_image, ("k", {}, []), ("DELETE", "job1")),
+                                 (client.make_media, (client.VIDEOS, "k", {}), ("POST", "cancel"))):
             with self.assertRaises(client.Cancelled):
-                await make("k", *args, interrupted=lambda: True, on_update=ignore, sleep=no_sleep)
+                await make(*args, interrupted=lambda: True, on_update=ignore, sleep=no_sleep)
             self.assertIn(call, self.paths())
+
+    async def test_voice(self):
+        got = await client.design_voice("k", {}, interrupted=lambda: False, on_update=ignore, sleep=no_sleep)
+        self.assertEqual(got, PNG)
+        self.fake.finish = False
+        with self.assertRaises(client.Cancelled):
+            await client.design_voice("k", {}, interrupted=lambda: True, on_update=ignore, sleep=no_sleep)
 
     async def test_no_grid_access(self):
         self.fake.quota = False
         with self.assertRaises(client.AccessRequired):
-            await client.make_video("k", {}, interrupted=lambda: False, on_update=ignore, sleep=no_sleep)
+            await client.make_media(client.VIDEOS, "k", {}, interrupted=lambda: False, on_update=ignore, sleep=no_sleep)
 
     def test_workflows_need_no_local_model_or_file(self):
         root = Path(__file__).resolve().parents[1]
@@ -124,9 +133,11 @@ class Tests(unittest.IsolatedAsyncioTestCase):
         files = {f.stem: json.loads(f.read_text()) for f in (root / "example_workflows").glob("*.json")}
         for name, graph in files.items():
             types = {n["type"] for n in graph["nodes"]}
-            self.assertLessEqual(types, ours | {"SaveImage", "SaveVideo", "PreviewImage", "MarkdownNote"}, name)
-        menu = re.search(r"const WORKFLOWS = \[(.*?)\];", (root / "web/openalchemy.js").read_text(), re.S)[1]
-        self.assertEqual(set(re.findall(r'"(.+?)"', menu)), set(files))
+            self.assertLessEqual(types, ours | {"SaveImage", "SaveVideo", "PreviewImage", "PreviewAudio",
+                                                   "ConcatenateVideo", "MarkdownNote"}, name)
+            self.assertTrue((root / "example_workflows" / f"{name}.jpg").is_file(), name)
+        menu = re.search(r"const WORKFLOWS = \{(.*?)\n\};", (root / "web/openalchemy.js").read_text(), re.S)[1]
+        self.assertEqual(set(re.findall(r'^  "(.+?)":', menu, re.M)), set(files))
 
 
 if __name__ == "__main__":

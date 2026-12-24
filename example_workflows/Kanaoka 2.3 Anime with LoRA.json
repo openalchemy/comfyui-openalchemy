@@ -63,7 +63,8 @@
    ],
    "outputs": [],
    "properties": {
-    "Node name for S&R": "SaveImage"
+    "Node name for S&R": "SaveImage",
+    "openalchemy_example": "Kanaoka 2.3 Anime with LoRA.jpg"
    },
    "widgets_values": [
     "OpenAlchemy"
@@ -87,7 +88,7 @@
    "outputs": [],
    "properties": {},
    "widgets_values": [
-    "## Kanaoka 2.3 Anime + LoRA\nDraws anime without any style words. The **gpt-anime** LoRA makes it cleaner and brighter: 0.25 to 1 is the useful range, **none** turns it off.\n\nClick **OpenAlchemy** in the top bar to sign in, then **Run**. The models run on the OpenAlchemy Grid: nothing to download, no local GPU."
+    "## Kanaoka 2.3 Anime + LoRA\nDraws anime without any style words. The **gpt-anime** LoRA makes it cleaner and brighter: 0.25 to 1 is the useful range, **none** turns it off.\n\nClick **Grid by OpenAlchemy** in the top bar to sign in, then **Run**. The models run on the OpenAlchemy Grid: nothing to download, no local GPU."
    ],
    "title": "How to use",
    "color": "#432",

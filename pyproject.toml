@@ -1,7 +1,7 @@
 [project]
 name = "comfyui-openalchemy"
-version = "0.2.0"
-description = "Run image and video models on the OpenAlchemy Grid from ComfyUI."
+version = "0.3.0"
+description = "Run image, video, voice and sound models on the OpenAlchemy Grid from ComfyUI."
 readme = "README.md"
 requires-python = ">=3.10"
 license = "Apache-2.0"
@@ -12,4 +12,4 @@ dependencies = []
 Repository = "https://github.com/openalchemy/comfyui-openalchemy"
 
 [tool.comfy]
-DisplayName = "OpenAlchemy"
+DisplayName = "Grid by OpenAlchemy"

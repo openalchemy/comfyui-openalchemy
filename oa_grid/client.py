@@ -1,4 +1,4 @@
-"""OpenAlchemy HTTP client: the key check, image jobs and video jobs. No ComfyUI imports."""
+"""OpenAlchemy HTTP client: the key check, and image, video and audio jobs. No ComfyUI imports."""
 
 from __future__ import annotations
 
@@ -56,12 +56,15 @@ def _error(status: int, body: Any) -> OpenAlchemyError:
     return OpenAlchemyError(message, code, status)
 
 
-async def request(method: str, url: str, *, token: str | None = None, timeout: float = 60, **kw) -> Any:
+async def request(method: str, url: str, *, token: str | None = None, timeout: float = 60, raw: bool = False,
+                  **kw) -> Any:
     headers = {"User-Agent": USER_AGENT}
     if token:
         headers["Authorization"] = f"Bearer {token}"
     async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=timeout)) as session:
         async with session.request(method, url, headers=headers, **kw) as resp:
+            if raw and resp.status < 400:
+                return await resp.read()
             text = await resp.text()
             try:
                 body = json.loads(text) if text else {}
@@ -88,7 +91,7 @@ async def check_key(key: str) -> None:
 
 # --- jobs --------------------------------------------------------------------
 
-async def _wait(poll_url: str, cancel: tuple[str, str], key: str, job: dict,
+async def _wait(poll_url: str, cancel: tuple[str, str] | None, key: str, job: dict,
                 interrupted: Callable[[], bool], on_update: Callable[[dict], Awaitable[None]],
                 every: int, sleep) -> dict:
     failures = 0
@@ -111,6 +114,8 @@ async def _wait(poll_url: str, cancel: tuple[str, str], key: str, job: dict,
                 continue
             await on_update(job)
     except (Cancelled, asyncio.CancelledError):
+        if cancel is None:
+            raise
         try:
             await request(cancel[0], cancel[1], token=key, timeout=15)
         except Exception as e:
@@ -146,12 +151,30 @@ async def make_image(key: str, fields: dict, references: list[bytes], *, interru
     raise OpenAlchemyError((job.get("error") or {}).get("message") or "The job returned no picture.")
 
 
-async def make_video(key: str, body: dict, *, interrupted, on_update, sleep=asyncio.sleep) -> bytes:
-    """Make one clip. The submit is never retried: it costs credits."""
-    job = await request("POST", f"{API_URL}/v1/videos", token=key, json=body, timeout=300)
-    url = f"{API_URL}/v1/videos/{job['id']}"
+VIDEOS, SOUND_EFFECTS, SONGS = "/v1/videos", "/v1/audio/sound-effects", "/v1/music/songs"
+
+
+async def make_media(path: str, key: str, body: dict, *, interrupted, on_update, sleep=asyncio.sleep) -> bytes:
+    """Make one clip, sound track or song. The submit is never retried: it costs credits."""
+    job = await request("POST", API_URL + path, token=key, json=body, timeout=300)
+    url = f"{API_URL}{path}/{job['id']}"
     job = await _wait(url, ("POST", f"{url}/cancel"), key, job, interrupted, on_update, 5, sleep)
     link = (job.get("output") or {}).get("url")
     if not link:
-        raise OpenAlchemyError("The job returned no video link.")
+        raise OpenAlchemyError("The job returned no file.")
     return await download(link)
+
+
+async def design_voice(key: str, item: dict, *, interrupted, on_update, sleep=asyncio.sleep) -> bytes:
+    """A new voice speaking one line. The API charges when the finished clip is read, so stopping costs nothing."""
+    base = f"{API_URL}/v1/audio/voices/design/jobs"
+    job = await request("POST", base, token=key, json={"items": [item]})
+    job = await _wait(f"{base}/{job['id']}", None, key, job, interrupted, on_update, 2, sleep)
+    voices = (job.get("result") or {}).get("voices") or [{}]
+    if not voices[0].get("audio_b64"):
+        raise OpenAlchemyError((job.get("error") or {}).get("message") or "The job returned no voice.")
+    return base64.b64decode(voices[0]["audio_b64"])
+
+
+async def speak(key: str, body: dict) -> bytes:
+    return await request("POST", f"{API_URL}/v1/audio/speech", token=key, json=body, timeout=300, raw=True)
