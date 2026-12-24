@@ -1,6 +1,6 @@
 [project]
 name = "comfyui-openalchemy"
-version = "0.3.0"
+version = "0.3.1"
 description = "Run image, video, voice and sound models on the OpenAlchemy Grid from ComfyUI."
 readme = "README.md"
 requires-python = ">=3.10"

@@ -39,6 +39,8 @@ LORAS = {
 MAX_I2V = "kantoku-3-max-i2v"
 VIDEO_MODELS = [MAX_I2V, "kantoku-2-i2v"]
 MAX_REF = "kantoku-3-max-ref"
+MAX_RESOLUTIONS = ["480P", "720P", "768P"]
+RESOLUTIONS = {MAX_I2V: MAX_RESOLUTIONS, "kantoku-2-i2v": ["480P", "576P", "720P"]}
 LANGUAGES = ["en", "ja", "zh", "ko", "de", "fr", "ru", "pt", "es", "it"]
 
 
@@ -194,7 +196,8 @@ class OpenAlchemyImageToVideo(IO.ComfyNode):
                 IO.Image.Input("first_frame"),
                 IO.String.Input("prompt", multiline=True),
                 IO.Int.Input("duration", default=5, min=1, max=60, tooltip="Seconds. Each model has its own limit."),
-                IO.Combo.Input("resolution", options=["480P", "720P"], default="720P"),
+                IO.Combo.Input("resolution", options=["480P", "576P", "720P", "768P"], default="720P",
+                               tooltip="; ".join(f"{m}: {', '.join(r)}" for m, r in RESOLUTIONS.items())),
                 IO.Boolean.Input("generate_audio", default=False, tooltip=f"{MAX_I2V} only."),
                 _seed(),
                 IO.Image.Input("last_frame", optional=True),
@@ -209,6 +212,8 @@ class OpenAlchemyImageToVideo(IO.ComfyNode):
                       last_frame=None, audio=None):
         if model != MAX_I2V and (generate_audio or audio is not None):
             raise ValueError(f"Sound goes with {MAX_I2V} only.")
+        if resolution not in RESOLUTIONS[model]:
+            raise ValueError(f"{model} makes {', '.join(RESOLUTIONS[model])}, not {resolution}.")
         body = {"model": model, "mode": "i2v", "prompt": prompt, "duration": duration, "resolution": resolution,
                 "seed": seed, "first_frame_url": _b64(_png(first_frame))}
         if last_frame is not None:
@@ -231,7 +236,7 @@ class OpenAlchemyReferenceToVideo(IO.ComfyNode):
                 IO.String.Input("prompt", multiline=True,
                                 tooltip="Name the connected pictures as <Picture 1>, <Picture 2>…"),
                 IO.Int.Input("duration", default=5, min=1, max=60, tooltip="Seconds."),
-                IO.Combo.Input("resolution", options=["480P", "720P"], default="720P"),
+                IO.Combo.Input("resolution", options=MAX_RESOLUTIONS, default="720P"),
                 IO.Combo.Input("aspect_ratio", options=["16:9", "9:16", "1:1", "4:3", "3:4", "2.4:1"], default="16:9"),
                 IO.Boolean.Input("generate_audio", default=False,
                                  tooltip="Speech and sound from the prompt. Write the spoken lines in it."),
