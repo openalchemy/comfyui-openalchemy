@@ -1,6 +1,8 @@
 """Against a fake OpenAlchemy on 127.0.0.1: no key, no network, no credits."""
 import asyncio
 import base64
+import json
+import re
 import sys
 import tempfile
 import unittest
@@ -115,6 +117,16 @@ class Tests(unittest.IsolatedAsyncioTestCase):
         self.fake.quota = False
         with self.assertRaises(client.AccessRequired):
             await client.make_video("k", {}, interrupted=lambda: False, on_update=ignore, sleep=no_sleep)
+
+    def test_workflows_need_no_local_model_or_file(self):
+        root = Path(__file__).resolve().parents[1]
+        ours = set(re.findall(r'node_id="(\w+)"', (root / "oa_grid/nodes.py").read_text()))
+        files = {f.stem: json.loads(f.read_text()) for f in (root / "example_workflows").glob("*.json")}
+        for name, graph in files.items():
+            types = {n["type"] for n in graph["nodes"]}
+            self.assertLessEqual(types, ours | {"SaveImage", "SaveVideo", "PreviewImage", "MarkdownNote"}, name)
+        menu = re.search(r"const WORKFLOWS = \[(.*?)\];", (root / "web/openalchemy.js").read_text(), re.S)[1]
+        self.assertEqual(set(re.findall(r'"(.+?)"', menu)), set(files))
 
 
 if __name__ == "__main__":

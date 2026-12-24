@@ -2,6 +2,15 @@ import { app } from "../../scripts/app.js";
 import { api } from "../../scripts/api.js";
 
 const GRID = "https://grid.openalchemy.io";
+// Named after this plugin's folder in custom_nodes, as ComfyUI names its templates.
+const PLUGIN = new URL(import.meta.url).pathname.split("/").at(-2);
+const WORKFLOWS = [
+  "Kanaoka 2.3 Text to Image",
+  "Kanaoka 2.3 Anime with LoRA",
+  "Kanaoka 2.1 Edit Image",
+  "Kantoku 3 Max Image to Video",
+  "Kantoku 3 Max Reference to Video",
+];
 let dialog;
 
 async function call(path, body) {
@@ -29,12 +38,31 @@ function step(...parts) {
   return li;
 }
 
+async function openWorkflow(name) {
+  try {
+    const r = await api.fetchApi(`/workflow_templates/${encodeURIComponent(PLUGIN)}/${encodeURIComponent(name)}.json`);
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const graph = await r.json();
+    dialog.close();
+    await app.loadGraphData(graph, true, true, name);
+  } catch (e) {
+    await open(`Could not open "${name}": ${e.message}`);
+  }
+}
+
+function workflows() {
+  const box = el("div", "", { className: "oa-workflows" });
+  box.append(el("p", "Open a workflow"), ...WORKFLOWS.map((name) => el("button", name, { onclick: () => openWorkflow(name) })));
+  return box;
+}
+
 function render(s) {
-  const body = dialog.querySelector("div");
+  const body = dialog.firstElementChild;
   body.replaceChildren(el("h3", "OpenAlchemy"));
   if (s.signed_in) {
     body.append(
       el("p", `Signed in with key ${s.key_hint}.`),
+      workflows(),
       link("Credits and usage", "/billing"),
       el("button", "Sign out", { onclick: async () => render(await call("sign-out", {})) }),
     );
@@ -75,6 +103,8 @@ async function open(error) {
       .oa-dialog form { display: flex; gap: 8px; }
       .oa-dialog input { flex: 1; min-width: 0; padding: 8px; background: var(--comfy-input-bg, #111); color: inherit; border: 1px solid var(--border-color, #444); border-radius: 4px; }
       .oa-dialog button { padding: 8px; cursor: pointer; }
+      .oa-workflows { display: flex; flex-direction: column; gap: 6px; }
+      .oa-workflows button { text-align: left; background: var(--comfy-input-bg, #111); border: 1px solid var(--border-color, #444); border-radius: 4px; }
       .oa-dialog a { color: inherit; text-decoration: underline; }
       .oa-dialog .oa-error { color: var(--error-text, #ff6b6b); }`);
     document.head.append(style);

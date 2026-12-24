@@ -17,10 +17,26 @@ the Grid, so it needs no local GPU memory and no model download.
 
 | Node | What it does |
 |---|---|
-| **OpenAlchemy Image** | Draws a picture from a prompt, or edits from up to 4 connected pictures |
+| **OpenAlchemy Image** | Draws a picture from a prompt, or edits from up to 4 connected pictures; takes a LoRA by name |
 | **OpenAlchemy Image to Video** | Makes a clip from a first frame, with an optional last frame and soundtrack |
+| **OpenAlchemy Reference to Video** | Makes a clip with the characters and places of up to 4 pictures |
 
 Results are ordinary `IMAGE` and `VIDEO` outputs. Stopping a run in ComfyUI cancels the job on the Grid.
+
+## Workflows
+
+Click **OpenAlchemy** in the top bar and pick one, then **Run**. They need no files of your own and no model download. They
+are also in ComfyUI's **Templates**, under Extensions.
+
+| Workflow | Models |
+|---|---|
+| Kanaoka 2.3 Text to Image | `kanaoka-2.3` |
+| Kanaoka 2.3 Anime with LoRA | `kanaoka-2.3-anime` with `gpt-anime` |
+| Kanaoka 2.1 Edit Image | `kanaoka-2.1` |
+| Kantoku 3 Max Image to Video | `kantoku-3-max-i2v` |
+| Kantoku 3 Max Reference to Video | `kantoku-3-max-ref` |
+
+Workflows made of ComfyUI's own loader and sampler nodes still run on your machine, not on the Grid.
 
 ## Install
 

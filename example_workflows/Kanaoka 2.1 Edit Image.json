@@ -1,0 +1,201 @@
+{
+ "last_node_id": 5,
+ "last_link_id": 3,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "OpenAlchemyImage",
+   "pos": [
+    420,
+    60
+   ],
+   "size": [
+    400,
+    440
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      1,
+      3
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "OpenAlchemyImage"
+   },
+   "widgets_values": [
+    "kanaoka-2.3-anime",
+    "a young woman with short silver hair and amber eyes, wearing a navy bomber jacket over a white t-shirt, standing on a rooftop at sunset with the city behind her, gentle smile, upper body",
+    1024,
+    1024,
+    0,
+    "fixed",
+    "none",
+    0.8
+   ],
+   "title": "Picture to edit"
+  },
+  {
+   "id": 2,
+   "type": "OpenAlchemyImage",
+   "pos": [
+    860,
+    60
+   ],
+   "size": [
+    400,
+    440
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image_1",
+     "type": "IMAGE",
+     "link": 1
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      2
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "OpenAlchemyImage"
+   },
+   "widgets_values": [
+    "kanaoka-2.1",
+    "Change the navy bomber jacket in <Picture 1> to a red knitted sweater. Keep her face, hair, pose and the background the same.",
+    1024,
+    1024,
+    0,
+    "fixed",
+    "none",
+    0.8
+   ],
+   "title": "Edit"
+  },
+  {
+   "id": 3,
+   "type": "SaveImage",
+   "pos": [
+    1300,
+    60
+   ],
+   "size": [
+    420,
+    460
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 2
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "OpenAlchemy"
+   ]
+  },
+  {
+   "id": 4,
+   "type": "PreviewImage",
+   "pos": [
+    420,
+    560
+   ],
+   "size": [
+    400,
+    420
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 3
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "PreviewImage"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 5,
+   "type": "MarkdownNote",
+   "pos": [
+    60,
+    60
+   ],
+   "size": [
+    320,
+    300
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {},
+   "widgets_values": [
+    "## Kanaoka 2.1 image edit\nSay what to change and what to keep. Up to 4 pictures, called <Picture 1> to <Picture 4> in the prompt.\n\nClick **OpenAlchemy** in the top bar to sign in, then **Run**. The models run on the OpenAlchemy Grid: nothing to download, no local GPU.\n\nTo start from your own picture, delete the first node and connect a **Load Image** node in its place."
+   ],
+   "title": "How to use",
+   "color": "#432",
+   "bgcolor": "#653"
+  }
+ ],
+ "links": [
+  [
+   1,
+   1,
+   0,
+   2,
+   0,
+   "IMAGE"
+  ],
+  [
+   2,
+   2,
+   0,
+   3,
+   0,
+   "IMAGE"
+  ],
+  [
+   3,
+   1,
+   0,
+   4,
+   0,
+   "IMAGE"
+  ]
+ ],
+ "groups": [],
+ "config": {},
+ "extra": {},
+ "version": 0.4
+}
