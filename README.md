@@ -50,7 +50,7 @@ Workflows made of ComfyUI's own loader and sampler nodes still run on your machi
 ## Video resolution
 
 Kantoku 3 Max makes clips at `480P`, `720P`, `768P`, `1080P` and `1080P-NATIVE`. `1080P` is rendered at 768P and enlarged on
-the Grid; `1080P-NATIVE` is rendered at 1080P, has finer detail and takes longer. 1080P clips last up to 20 seconds.
+the Grid; `1080P-NATIVE` is rendered at 1080P, has finer detail, takes longer and costs more per second (80 credits instead of 40). 1080P clips last up to 20 seconds.
 
 ## Install
 

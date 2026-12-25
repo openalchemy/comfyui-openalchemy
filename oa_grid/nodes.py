@@ -41,7 +41,7 @@ VIDEO_MODELS = [MAX_I2V, "kantoku-2-i2v"]
 MAX_REF = "kantoku-3-max-ref"
 # 1080P is a 768P render enlarged on the GPU; 1080P-NATIVE is rendered at 1080P.
 MAX_RESOLUTIONS = ["480P", "720P", "768P", "1080P", "1080P-NATIVE"]
-HD_TIP = "1080P is rendered at 768P and enlarged; 1080P-NATIVE is rendered at 1080P and takes longer."
+HD_TIP = "1080P is rendered at 768P and enlarged; 1080P-NATIVE is rendered at 1080P, takes longer and costs more per second."
 RESOLUTIONS = {MAX_I2V: MAX_RESOLUTIONS, "kantoku-2-i2v": ["480P", "576P", "720P"]}
 LANGUAGES = ["en", "ja", "zh", "ko", "de", "fr", "ru", "pt", "es", "it"]
 
